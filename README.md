@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fortran website
 
-## Getting Started
+Next.js App Router site for Kenya-wide solar PV, home batteries, EV charging, electric perimeter fencing, electrical wiring and CCTV services. The main website project lives in this directory; the Sanity Studio is in the sibling `../src/sanity` directory.
 
-First, run the development server:
+## Run locally
 
 ```bash
+cp .env.example .env.local
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SANITY_PROJECT_ID`, and `NEXT_PUBLIC_SANITY_DATASET` in `.env.local`. The project ID and dataset in `.env.example` match the existing Studio configuration. Without Sanity environment values, the site uses clearly labelled example content so the pages can be previewed before publishing CMS documents. Search indexing is disabled by default; set `NEXT_PUBLIC_ALLOW_INDEXING=true` only after replacing example content and confirming the live domain and CMS pages are ready.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To run the Studio in a second terminal:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cd ../src/sanity
+npm run dev
+```
 
-## Learn More
+The Studio schemas are in `../src/sanity/schemaTypes`. Published records use the `project`, `service`, `serviceArea`, `testimonial`, and `siteSettings` document types. Configure one `siteSettings` document for the business contact details, service regions and trust signals.
 
-To learn more about Next.js, take a look at the following resources:
+## Lead capture
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The quote estimator submits to `POST /api/leads`. Configure `GOHIGHLEVEL_WEBHOOK_URL` in the server-side `.env.local` file with an HTTPS GoHighLevel workflow webhook URL. The route validates the lead with Zod before forwarding contact details, selected system sizes, estimate range, and consent. The webhook URL must never use a `NEXT_PUBLIC_` prefix.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The on-screen price and savings ranges are illustrative KES preview estimates, not market-verified prices. Confirm all Sanity starting prices and estimator rates for the business before launch. Electric fencing and electrical wiring estimates require a site assessment before a final scope or quote. Replace sample project and testimonial content with verified business information before launch.
 
-## Deploy on Vercel
+## Validation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Build the Studio separately with `cd ../src/sanity && npm run build`.
