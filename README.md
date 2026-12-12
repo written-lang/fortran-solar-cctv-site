@@ -2,6 +2,10 @@
 
 Next.js App Router site for Kenya-wide solar PV, home batteries, EV charging, electric perimeter fencing, electrical wiring and CCTV services. The main website project lives in this directory; the Sanity Studio is in the sibling `../src/sanity` directory.
 
+## Live site
+
+[Visit the Fortran website](https://fortran-solar-cctv-site.fortran.workers.dev)
+
 ## Run locally
 
 ```bash
