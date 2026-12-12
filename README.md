@@ -27,6 +27,18 @@ The quote estimator submits to `POST /api/leads`. Configure `GOHIGHLEVEL_WEBHOOK
 
 The on-screen price and savings ranges are illustrative KES preview estimates, not market-verified prices. Confirm all Sanity starting prices and estimator rates for the business before launch. Electric fencing and electrical wiring estimates require a site assessment before a final scope or quote. Replace sample project and testimonial content with verified business information before launch.
 
+## Cloudflare Workers deployment
+
+The site uses the OpenNext Cloudflare adapter to run its App Router pages and lead API route on Workers.
+
+```bash
+npx wrangler login
+npm run cf:preview
+npm run cf:deploy
+```
+
+Set `NEXT_PUBLIC_SITE_URL`, Sanity public settings, and `NEXT_PUBLIC_ALLOW_INDEXING` in the build environment before deployment. Keep `GOHIGHLEVEL_WEBHOOK_URL` as a Worker secret; without it, quote submissions return an unavailable response. Keep indexing disabled until the production domain and published business content are ready. `npm run cf:typegen` generates Cloudflare binding types when needed.
+
 ## Validation
 
 ```bash
@@ -34,5 +46,7 @@ npm run lint
 npx tsc --noEmit
 npm run build
 ```
+
+For the Cloudflare production bundle, run `npm run cf:preview`.
 
 Build the Studio separately with `cd ../src/sanity && npm run build`.

@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
-import { cacheLife } from "next/cache";
 import { getAreas, getProjects, getServices } from "@/lib/content";
 
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  "use cache";
-  cacheLife("hours");
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://fortran.example";
   const [services, projects, areas] = await Promise.all([getServices(), getProjects(), getAreas()]);
   const staticRoutes: MetadataRoute.Sitemap = [
